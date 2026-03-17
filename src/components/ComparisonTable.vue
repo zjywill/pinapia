@@ -17,6 +17,10 @@ const getBadgeClass = (value: ComparedAgent['comparison']['openSource'] | Compar
 
   return 'bg-cyan-500/15 text-cyan-300 border-cyan-400/20'
 }
+
+const getBenchmarkRankLabel = (agent: ComparedAgent) => {
+  return agent.benchmark ? `#${agent.benchmark.bestRank}` : '—'
+}
 </script>
 
 <template>
@@ -29,29 +33,32 @@ const getBadgeClass = (value: ComparedAgent['comparison']['openSource'] | Compar
             Coding Agent 横向对比
           </span>
           <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight mb-3">
-            一屏比较价格、模型、部署形态
+            一屏比较价格、模型、部署形态和 benchmark
           </h2>
           <p class="text-white/60 leading-relaxed max-w-2xl">
-            表格聚焦更偏开发场景的 coding agents，方便快速比较谁适合 CLI、谁更偏 IDE、谁更适合云端异步跑任务。
+            表格聚焦更偏开发场景的 coding agents，方便快速比较谁适合 CLI、谁更偏 IDE，以及谁在 Terminal-Bench 2.0 上跑出过公开成绩。
           </p>
         </div>
 
         <div class="glass rounded-2xl px-5 py-4 max-w-lg">
           <div class="text-xs uppercase tracking-[0.22em] text-white/35 mb-2">Data Note</div>
           <p class="text-sm text-white/65 leading-relaxed">
-            数据按官方公开页面整理，最近校对日期 {{ lastUpdated }}。价格会变动，适合先用这张表做初筛，再点官网核对细节。
+            数据按官方公开页面整理，最近校对日期 {{ lastUpdated }}。Terminal-Bench 2.0 取每个 agent 当前可见最佳成绩，价格仍建议去官网二次核对。
           </p>
         </div>
       </div>
 
       <div class="glass rounded-[28px] overflow-hidden border border-white/10 shadow-[0_24px_80px_rgba(9,13,30,0.45)]">
         <div class="overflow-x-auto">
-          <table class="min-w-[1320px] w-full border-collapse">
+          <table class="min-w-[1640px] w-full border-collapse">
             <thead>
               <tr class="bg-white/[0.03] text-left">
                 <th class="sticky left-0 z-20 bg-[#0f1320] px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-white/45">
                   产品
                 </th>
+                <th class="px-5 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-white/45">TB 排名</th>
+                <th class="px-5 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-white/45">TB 分数</th>
+                <th class="px-5 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-white/45">TB 最佳配置</th>
                 <th class="px-5 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-white/45">形态</th>
                 <th class="px-5 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-white/45">部署</th>
                 <th class="px-5 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-white/45">模型</th>
@@ -88,11 +95,45 @@ const getBadgeClass = (value: ComparedAgent['comparison']['openSource'] | Compar
                           New
                         </span>
                       </div>
+                      <p
+                        v-if="agent.benchmark"
+                        class="text-[11px] uppercase tracking-[0.18em] text-cyan-300/80 mb-1"
+                      >
+                        {{ agent.benchmark.suite }}
+                        <span v-if="agent.benchmark.trackedAs !== agent.name"> · {{ agent.benchmark.trackedAs }}</span>
+                      </p>
                       <p class="text-sm text-white/45 leading-relaxed max-w-[240px]">
                         {{ agent.description }}
                       </p>
                     </div>
                   </div>
+                </td>
+                <td class="px-5 py-5 align-top min-w-[120px]">
+                  <div
+                    :class="[
+                      'inline-flex items-center px-3 py-1.5 rounded-full border text-xs font-semibold',
+                      agent.benchmark
+                        ? 'bg-cyan-500/15 text-cyan-300 border-cyan-400/20'
+                        : 'bg-white/5 text-white/35 border-white/10'
+                    ]"
+                  >
+                    {{ getBenchmarkRankLabel(agent) }}
+                  </div>
+                </td>
+                <td class="px-5 py-5 align-top text-sm text-white/70 min-w-[150px] leading-relaxed">
+                  <template v-if="agent.benchmark">
+                    {{ agent.benchmark.bestScore }}
+                  </template>
+                  <span v-else class="text-white/30">未公开</span>
+                </td>
+                <td class="px-5 py-5 align-top text-sm text-white/70 min-w-[260px] leading-relaxed">
+                  <template v-if="agent.benchmark">
+                    <div>{{ agent.benchmark.bestModel }}</div>
+                    <div class="text-xs text-white/40 mt-2">
+                      {{ agent.benchmark.runDate }} · {{ agent.benchmark.agentOrg }}
+                    </div>
+                  </template>
+                  <span v-else class="text-white/30">当前未见公开提交</span>
                 </td>
                 <td class="px-5 py-5 align-top text-sm text-white/75 min-w-[180px] leading-relaxed">
                   {{ agent.comparison.formFactor }}

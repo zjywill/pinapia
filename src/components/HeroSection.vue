@@ -75,7 +75,7 @@ onMounted(() => {
       </div>
 
       <p class="hero-subtitle text-lg sm:text-xl text-white/60 max-w-3xl mx-auto mb-8 leading-relaxed">
-        不只收录产品卡片，现在还能直接横向比较价格、模型、部署方式和适用场景。
+        不只收录产品卡片，现在还能直接横向比较价格、模型、部署方式、适用场景和 Terminal-Bench 2.0 的公开成绩。
         <br class="hidden sm:block" />
         先用表格筛一轮，再往下看详细卡片，会更快找到适合你的 agent。
       </p>
@@ -99,7 +99,7 @@ onMounted(() => {
             type="text"
             :value="props.searchQuery"
             @input="handleInput"
-            placeholder="搜索产品、模型或关键词，例如 Codex、CLI、Gemini 2.5 Pro..."
+            placeholder="搜索产品、模型、榜单字段或关键词，例如 Codex CLI、#1、GPT-5.4..."
             class="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder-white/40 focus:outline-none focus:border-cyan-500/50 transition-colors backdrop-blur-sm"
           />
         </div>

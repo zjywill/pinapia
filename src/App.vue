@@ -36,7 +36,19 @@ const matchesAgent = (agent: Agent, query: string) => {
       ].join(' ')
     : ''
 
-  return [agent.name, agent.description, ...agent.tags, ...agent.features, comparisonText]
+  const benchmarkText = agent.benchmark
+    ? [
+        agent.benchmark.suite,
+        agent.benchmark.trackedAs,
+        `#${agent.benchmark.bestRank}`,
+        agent.benchmark.bestScore,
+        agent.benchmark.bestModel,
+        agent.benchmark.runDate,
+        agent.benchmark.agentOrg
+      ].join(' ')
+    : ''
+
+  return [agent.name, agent.description, ...agent.tags, ...agent.features, comparisonText, benchmarkText]
     .join(' ')
     .toLowerCase()
     .includes(normalized)
@@ -62,7 +74,7 @@ const handleCategoryChange = (category: string) => {
 }
 
 const lastUpdatedLabel = dataVerifiedAt.replace(/-/g, '.')
-const comparisonDimensionCount = 6
+const comparisonDimensionCount = 9
 </script>
 
 <template>

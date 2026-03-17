@@ -11,6 +11,16 @@ export interface AgentComparison {
   focus: string
 }
 
+export interface AgentBenchmark {
+  suite: 'Terminal-Bench 2.0'
+  trackedAs: string
+  bestRank: number
+  bestScore: string
+  bestModel: string
+  runDate: string
+  agentOrg: string
+}
+
 export interface Agent {
   id: string
   name: string
@@ -21,10 +31,28 @@ export interface Agent {
   website: string
   tags: string[]
   isNew?: boolean
+  benchmark?: AgentBenchmark
   comparison?: AgentComparison
 }
 
 export const dataVerifiedAt = '2026-03-17'
+
+const tb = (
+  trackedAs: string,
+  bestRank: number,
+  bestScore: string,
+  bestModel: string,
+  runDate: string,
+  agentOrg: string
+): AgentBenchmark => ({
+  suite: 'Terminal-Bench 2.0',
+  trackedAs,
+  bestRank,
+  bestScore,
+  bestModel,
+  runDate,
+  agentOrg
+})
 
 export const agents: Agent[] = [
   {
@@ -95,6 +123,7 @@ export const agents: Agent[] = [
     website: 'https://docs.anthropic.com/en/docs/agents-and-tools/claude-code',
     tags: ['Anthropic', 'CLI', 'Claude'],
     isNew: true,
+    benchmark: tb('Claude Code', 38, '58.0% +/- 2.9', 'Claude Opus 4.6', '2026-02-07', 'Anthropic'),
     comparison: {
       formFactor: 'CLI Agent',
       deployment: '本地',
@@ -224,6 +253,7 @@ export const agents: Agent[] = [
     website: 'https://github.com/google-gemini/gemini-cli',
     tags: ['Google', 'CLI', 'Open Source'],
     isNew: true,
+    benchmark: tb('Gemini CLI', 54, '47.4% +/- 2.0', 'Gemini 3 Flash', '2026-03-11', 'Google'),
     comparison: {
       formFactor: '开源 CLI Agent',
       deployment: '本地',
@@ -301,6 +331,7 @@ export const agents: Agent[] = [
     website: 'https://junie.jetbrains.com/',
     tags: ['JetBrains', 'IDE', 'Multi-model'],
     isNew: true,
+    benchmark: tb('Junie CLI', 14, '71.0% +/- 1.9', 'Multiple', '2026-03-05', 'JetBrains'),
     comparison: {
       formFactor: 'JetBrains IDE Agent',
       deployment: '混合',
@@ -429,6 +460,7 @@ export const agents: Agent[] = [
     website: 'https://github.com/OpenHands/OpenHands',
     tags: ['Open Source', 'Sandbox', 'Software Agent'],
     isNew: true,
+    benchmark: tb('OpenHands', 48, '51.9% +/- 1.9', 'Claude Opus 4.5', '2025-12-11', 'OpenHands'),
     comparison: {
       formFactor: '开源软件工程 Agent',
       deployment: '混合',
@@ -462,6 +494,681 @@ export const agents: Agent[] = [
       pricing: 'Personal 10 美元 / 月',
       openSource: '闭源',
       focus: '适合喜欢前沿模型编排、追求终端速度的人'
+    }
+  },
+  {
+    id: 'codex-cli',
+    name: 'Codex CLI',
+    logo: '⌘',
+    description: 'OpenAI 官方开源 CLI coding agent，把 GPT-5 / Codex 工作流直接带进终端。',
+    features: [
+      '仓库级搜索、编辑与命令执行一体化',
+      '支持 AGENTS.md 与项目内协作规范',
+      '内置审批、补丁与多步任务流程',
+      '可和 ChatGPT 里的 Codex 异步任务互补',
+      '适合 shell-first 的真实工程场景',
+      'GitHub 仓库开源，生态在快速扩展'
+    ],
+    category: 'Coding',
+    website: 'https://github.com/openai/codex',
+    tags: ['OpenAI', 'CLI', 'Open Source'],
+    isNew: true,
+    benchmark: tb('Codex CLI', 26, '62.9% +/- 1.9', 'GPT-5.2', '2026-03-11', 'OpenAI'),
+    comparison: {
+      formFactor: '官方开源 CLI Agent',
+      deployment: '本地',
+      models: 'GPT-5、codex-1 与兼容 OpenAI 接口模型',
+      pricing: 'CLI 开源；模型调用按 OpenAI 或接入 provider 计费',
+      openSource: '开源',
+      focus: '适合终端原生开发，以及和 ChatGPT Codex 做本地云端接力'
+    }
+  },
+  {
+    id: 'opencode',
+    name: 'OpenCode',
+    logo: '◎',
+    description: 'OpenCode 是开源终端 AI coding agent，强调本地优先、多 provider 与现代 TUI 体验。',
+    features: [
+      'Terminal-first 的交互式 TUI',
+      '支持 OpenAI、Anthropic、Google 与 OpenRouter',
+      '本地工具调用、审批和会话管理清晰',
+      '适合和现有 shell / Git 工作流自然融合',
+      '支持多 provider 与自定义配置',
+      '社区活跃，适合二开与自托管'
+    ],
+    category: 'Coding',
+    website: 'https://opencode.ai/',
+    tags: ['Open Source', 'CLI', 'TUI'],
+    isNew: true,
+    benchmark: tb('OpenCode', 49, '51.7% +/- 2.0', 'Claude Opus 4.5', '2026-02-04', 'SST'),
+    comparison: {
+      formFactor: '开源 TUI / CLI Agent',
+      deployment: '本地',
+      models: 'Anthropic、OpenAI、Google、OpenRouter 与自定义 provider',
+      pricing: '开源自托管；模型费用取决于接入 provider',
+      openSource: '开源',
+      focus: '适合想要开源终端代理，但又不想牺牲交互体验的人'
+    }
+  },
+  {
+    id: 'goose',
+    name: 'Goose',
+    logo: '🪿',
+    description: 'Block 开源的 on-machine AI agent，强调本地执行、扩展能力和多模型接入。',
+    features: [
+      'On-machine 本地执行，数据边界更可控',
+      '可通过 extensions 与外部系统连接',
+      '支持主流云模型与本地模型',
+      '适合自动化脚本和仓库任务',
+      '命令行工作流成熟',
+      '由 Block 持续维护'
+    ],
+    category: 'Coding',
+    website: 'https://block.github.io/goose/',
+    tags: ['Open Source', 'Local Agent', 'Extensions'],
+    isNew: true,
+    benchmark: tb('Goose', 43, '54.3% +/- 2.1', 'Claude Opus 4.5', '2025-12-11', 'Block'),
+    comparison: {
+      formFactor: '开源本地 Agent',
+      deployment: '本地',
+      models: 'Anthropic、OpenAI、Gemini、Ollama 等多模型',
+      pricing: '开源；模型费用由接入 provider 决定',
+      openSource: '开源',
+      focus: '适合本地优先、重扩展和自动化工作流的团队'
+    }
+  },
+  {
+    id: 'warp',
+    name: 'Warp',
+    logo: '🌀',
+    description: 'Warp 把 agent 深度塞进现代终端，把命令、知识与仓库任务统一到一个工作台。',
+    features: [
+      'Agent Mode 可直接接手终端与编码任务',
+      '终端历史、命令建议和知识管理一体化',
+      '适合开发者和 DevOps 混合工作流',
+      '协作与共享体验成熟',
+      '现代终端 UI 反馈很快',
+      '适合把 AI 工作流放在 shell 中心'
+    ],
+    category: 'Coding',
+    website: 'https://www.warp.dev/',
+    tags: ['Terminal', 'Agent Mode', 'Team'],
+    isNew: true,
+    benchmark: tb('Warp', 30, '61.2% +/- 1.8', 'Multiple', '2026-03-05', 'Warp'),
+    comparison: {
+      formFactor: 'Agentic Terminal',
+      deployment: '混合',
+      models: '官方托管的多模型路由栈',
+      pricing: 'Free；团队与企业计划按官方套餐提供',
+      openSource: '闭源',
+      focus: '适合想把终端、知识和 agent 执行统一在一个入口的人'
+    }
+  },
+  {
+    id: 'letta-code',
+    name: 'Letta Code',
+    logo: '🧬',
+    description: 'Letta Code 把记忆型 agent 带进终端，强调状态持久化与长会话软件工程。',
+    features: [
+      '终端里直接创建和运行可记忆 agent',
+      '更强调长期状态和上下文持续性',
+      '可做代码编辑、命令执行和任务迭代',
+      '适合复杂项目与长任务',
+      '与 Letta agent 平台能力相连',
+      '对研究记忆型编程 agent 很有代表性'
+    ],
+    category: 'Coding',
+    website: 'https://docs.letta.com/letta-code/overview',
+    tags: ['Memory', 'CLI', 'Agent Platform'],
+    isNew: true,
+    benchmark: tb('Letta Code', 35, '59.1% +/- 2.1', 'Claude Opus 4.5', '2026-02-04', 'Letta'),
+    comparison: {
+      formFactor: '记忆型 CLI Agent',
+      deployment: '混合',
+      models: 'Letta 支持的 Claude、OpenAI 等模型',
+      pricing: '按 Letta 平台 / 自托管方案使用',
+      openSource: '源码可见',
+      focus: '适合需要长期记忆、反复迭代和代理状态持久化的项目'
+    }
+  },
+  {
+    id: 'abacus-ai-desktop',
+    name: 'Abacus AI Desktop',
+    logo: '🧮',
+    description: 'Abacus AI Desktop 是桌面形态的 coding agent，面向本地工程和企业数据工作台。',
+    features: [
+      '桌面端直接接手代码与数据任务',
+      '强调企业环境和多应用协同',
+      '可作为本地工作台来调起 agent',
+      '适合把研发与分析任务放在统一桌面入口',
+      '支持多步骤任务执行',
+      '在 Terminal-Bench 2.0 也有公开成绩'
+    ],
+    category: 'Coding',
+    website: 'https://abacus.ai/',
+    tags: ['Desktop', 'Enterprise', 'Workbench'],
+    isNew: true,
+    benchmark: tb('Abacus AI Desktop', 36, '58.4% +/- 2.0', 'Multiple', '2026-03-05', 'Abacus AI'),
+    comparison: {
+      formFactor: '桌面工作台 Agent',
+      deployment: '混合',
+      models: 'Abacus AI 托管模型栈',
+      pricing: '商业套餐为主，公开定价按官方计划提供',
+      openSource: '闭源',
+      focus: '适合想用桌面工作台承接编码、分析与企业数据任务的团队'
+    }
+  },
+  {
+    id: 'forgecode',
+    name: 'ForgeCode',
+    logo: '🛡️',
+    description: 'ForgeCode 是 Terminal-Bench 2.0 排名前列的开源 coding agent，强调高成功率与可控执行。',
+    features: [
+      '终端内完成搜索、编辑、运行与验证',
+      '以 benchmark 表现著称',
+      '开源，适合直接审查实现细节',
+      '支持真实仓库任务与多步规划',
+      '适合对 agent 能力做严肃对比',
+      '社区可复现与扩展空间大'
+    ],
+    category: 'Coding',
+    website: 'https://github.com/antinomyhq/forge',
+    tags: ['Open Source', 'Terminal-Bench 2.0', 'CLI'],
+    isNew: true,
+    benchmark: tb('ForgeCode', 1, '81.8% +/- 2.0', 'GPT-5.4', '2026-03-11', 'Antinomy'),
+    comparison: {
+      formFactor: '开源 CLI Agent',
+      deployment: '本地',
+      models: '依赖接入的 Claude、Gemini、OpenAI 等模型',
+      pricing: '开源；模型费用由 provider 决定',
+      openSource: '开源',
+      focus: '适合关注 benchmark 表现、希望自己复现和改造 agent 的开发者'
+    }
+  },
+  {
+    id: 'tongagents',
+    name: 'TongAgents',
+    logo: '🧭',
+    description: 'TongAgents 是面向软件工程的多智能体系统，在 Terminal-Bench 2.0 上长期排在前列。',
+    features: [
+      '多 agent 分工处理规划、编码与验证',
+      '公开项目页展示研究思路与实验结果',
+      '适合复杂软件工程任务',
+      '支持多模型路线',
+      '更偏研究型与 benchmark 驱动',
+      '适合作为前沿 agent 设计参考'
+    ],
+    category: 'Coding',
+    website: 'https://tongagents.com/',
+    tags: ['Terminal-Bench 2.0', 'Multi-agent', 'Research'],
+    isNew: true,
+    benchmark: tb('TongAgents', 3, '80.2% +/- 1.7', 'Gemini 3.1 Pro', '2026-03-02', 'Tongyi Lab & Tsinghua University'),
+    comparison: {
+      formFactor: '多智能体软件工程 Agent',
+      deployment: '混合',
+      models: 'Gemini 2.5 Pro、o3 等多模型提交均有成绩',
+      pricing: '研究原型，商业定价未公开',
+      openSource: '闭源',
+      focus: '适合关注前沿多智能体软件工程路线与 benchmark 进展的人'
+    }
+  },
+  {
+    id: 'sageagent',
+    name: 'SageAgent',
+    logo: '📚',
+    description: 'SageAgent 是面向终端软件工程任务的研究型 agent，在 Terminal-Bench 2.0 表现靠前。',
+    features: [
+      '项目页公开 benchmark 与方法介绍',
+      '偏终端原生的软件工程执行',
+      '强调规划、工具调用与反馈回路',
+      '适合研究型对比与复现实验',
+      '能覆盖真实仓库任务',
+      '在榜单上有多条高分记录'
+    ],
+    category: 'Coding',
+    website: 'https://sageagent.github.io/',
+    tags: ['Terminal-Bench 2.0', 'Research', 'CLI'],
+    isNew: true,
+    benchmark: tb('SageAgent', 5, '78.4% +/- 1.8', 'GPT-5.3-Codex', '2026-03-11', 'UIUC'),
+    comparison: {
+      formFactor: '研究型 CLI Agent',
+      deployment: '本地',
+      models: 'Claude 4 Sonnet、Gemini 2.5 Pro 等模型配置',
+      pricing: '研究原型 / 未公开',
+      openSource: '闭源',
+      focus: '适合把它当成前沿终端 agent 的研究样本与对照项'
+    }
+  },
+  {
+    id: 'droid',
+    name: 'Droid',
+    logo: '🧪',
+    description: 'Droid 是面向软件工程 benchmark 的研究型 coding agent，公开了项目页与方法说明。',
+    features: [
+      '强调在真实终端任务里完成闭环',
+      '项目页展示方法与结果',
+      '支持多步规划与工具调用',
+      '适合做 benchmark 对比',
+      '更偏研究和实验路线',
+      '在 Terminal-Bench 2.0 有公开成绩'
+    ],
+    category: 'Coding',
+    website: 'https://droid-dna.github.io/',
+    tags: ['Terminal-Bench 2.0', 'Research', 'Benchmark'],
+    isNew: true,
+    benchmark: tb('Droid', 6, '77.3% +/- 2.0', 'GPT-5.3-Codex', '2026-03-11', 'Droid Team'),
+    comparison: {
+      formFactor: '研究型软件工程 Agent',
+      deployment: '本地',
+      models: 'Gemini 2.5 Pro 等前沿模型',
+      pricing: '研究原型 / 未公开',
+      openSource: '闭源',
+      focus: '适合跟踪研究团队如何把终端任务做成可评测闭环'
+    }
+  },
+  {
+    id: 'capy',
+    name: 'Capy',
+    logo: '🐹',
+    description: 'Capy 是面向软件交付的 AI 工程代理，榜单成绩与产品化路线都比较突出。',
+    features: [
+      '从理解需求到执行编码更偏端到端',
+      '产品站点与 waitlist 已公开',
+      '强调把 AI 工程师带入真实团队流程',
+      '适合关注商业化 agent 路线',
+      '在 Terminal-Bench 2.0 有高分提交',
+      '兼顾 benchmark 与产品形态'
+    ],
+    category: 'Coding',
+    website: 'https://capy.ai/',
+    tags: ['Product', 'Terminal-Bench 2.0', 'Software Engineer'],
+    isNew: true,
+    benchmark: tb('Capy', 7, '75.3% +/- 2.0', 'Claude Opus 4.6', '2026-03-11', 'Capy'),
+    comparison: {
+      formFactor: '产品化软件工程 Agent',
+      deployment: '混合',
+      models: '官方未详列，榜单上以 Gemini 2.5 Pro 等模型提交',
+      pricing: 'Waitlist 阶段，公开定价未完整披露',
+      openSource: '闭源',
+      focus: '适合关注 benchmark 选手里更像商业产品的一类 agent'
+    }
+  },
+  {
+    id: 'terminus-kira',
+    name: 'Terminus-KIRA',
+    logo: '🌌',
+    description: 'Terminus-KIRA 是 ByteDance Seed 公开论文中的软件工程 agent，在 Terminal-Bench 2.0 取得了前列成绩。',
+    features: [
+      '来自研究论文而非独立商业产品页',
+      '强调多步规划、执行与验证闭环',
+      '在榜单上有非常靠前的提交',
+      '适合作为前沿研究样本',
+      '公开资料以论文和榜单为主',
+      '更适合研究对比而非直接采购'
+    ],
+    category: 'Coding',
+    website: 'https://www.tbench.ai/leaderboard/terminal-bench/2.0',
+    tags: ['Terminal-Bench 2.0', 'Research', 'ByteDance Seed'],
+    isNew: true,
+    benchmark: tb('Terminus-KIRA', 9, '74.8% +/- 2.1', 'Gemini 3.1 Pro', '2026-03-02', 'ByteDance Seed'),
+    comparison: {
+      formFactor: '研究型软件工程 Agent',
+      deployment: '混合',
+      models: '榜单公开提交包含 Gemini 2.5 Pro 等配置',
+      pricing: '研究原型 / 未公开',
+      openSource: '闭源',
+      focus: '适合关注头部研究团队如何设计高分软件工程 agent'
+    }
+  },
+  {
+    id: 'mux',
+    name: 'Mux',
+    logo: '🧰',
+    description: 'Mux 是强调工具混合使用的研究型 coding agent，在 Terminal-Bench 2.0 有多条上榜成绩。',
+    features: [
+      '主打 mixture of tools 思路',
+      '适合复杂仓库任务的工具编排',
+      '公开资料以论文 / 榜单为主',
+      '榜单上覆盖多个模型配置',
+      '更偏研究系统而非成品 IDE',
+      '适合做 agent 设计参考'
+    ],
+    category: 'Coding',
+    website: 'https://arxiv.org/abs/2508.00634',
+    tags: ['Terminal-Bench 2.0', 'Research', 'Tools'],
+    isNew: true,
+    benchmark: tb('Mux', 11, '74.6% +/- 2.0', 'GPT-5.3-Codex', '2026-03-11', 'Mux Team'),
+    comparison: {
+      formFactor: '研究型 CLI Agent',
+      deployment: '本地',
+      models: 'Gemini 2.5 Pro、o3 等模型配置',
+      pricing: '研究原型 / 未公开',
+      openSource: '闭源',
+      focus: '适合研究工具编排型 agent 在软件工程中的表现'
+    }
+  },
+  {
+    id: 'maya-v2',
+    name: 'MAYA-V2',
+    logo: '🗿',
+    description: 'MAYA-V2 是 Terminal-Bench 2.0 榜单中的研究型 coding agent，当前公开资料主要来自榜单本身。',
+    features: [
+      '榜单中有公开分数与模型配置',
+      '偏终端软件工程任务',
+      '更适合作为 benchmark 对照项',
+      '公开产品信息仍较少',
+      '便于追踪不同 agent 路线的差异',
+      '属于值得补齐的长尾参赛者'
+    ],
+    category: 'Coding',
+    website: 'https://www.tbench.ai/leaderboard/terminal-bench/2.0',
+    tags: ['Terminal-Bench 2.0', 'Research', 'Benchmark'],
+    isNew: true,
+    benchmark: tb('MAYA-V2', 12, '72.1% +/- 2.2', 'Claude 4.6 Opus', '2026-03-03', 'MAYA Team'),
+    comparison: {
+      formFactor: 'Benchmark Agent',
+      deployment: '本地',
+      models: '榜单公开模型配置为主',
+      pricing: '研究原型 / 未公开',
+      openSource: '闭源',
+      focus: '适合补齐 Terminal-Bench 2.0 榜单里的长尾 agent 名单'
+    }
+  },
+  {
+    id: 'codebrain-1',
+    name: 'CodeBrain-1',
+    logo: '🧠',
+    description: 'CodeBrain-1 是榜单中的研究型 coding agent，当前公开资料以论文和榜单信息为主。',
+    features: [
+      'Terminal-Bench 2.0 有公开成绩',
+      '更偏研究项目而非成品工具',
+      '适合做 benchmark 对照',
+      '强调复杂软件工程任务',
+      '公开产品化信息较少',
+      '有助于补齐中文团队相关 agent 版图'
+    ],
+    category: 'Coding',
+    website: 'https://www.tbench.ai/leaderboard/terminal-bench/2.0',
+    tags: ['Terminal-Bench 2.0', 'Research', 'Benchmark'],
+    isNew: true,
+    benchmark: tb('CodeBrain-1', 15, '70.3% +/- 2.0', 'GPT-5.3-Codex', '2026-03-10', 'CodeBrain'),
+    comparison: {
+      formFactor: '研究型软件工程 Agent',
+      deployment: '本地',
+      models: '榜单公开模型配置为主',
+      pricing: '研究原型 / 未公开',
+      openSource: '闭源',
+      focus: '适合追踪研究团队在终端软件工程 benchmark 上的思路'
+    }
+  },
+  {
+    id: 'ante',
+    name: 'Ante',
+    logo: '♟️',
+    description: 'Ante 是 Terminal-Bench 2.0 上榜的研究型 coding agent，公开信息主要来自论文与榜单。',
+    features: [
+      '覆盖终端软件工程任务',
+      '能作为榜单长尾强者的参考项',
+      '更偏研究原型和实验路线',
+      '公开产品页相对有限',
+      '适合和头部 agent 做能力对照',
+      '补齐榜单覆盖面时很关键'
+    ],
+    category: 'Coding',
+    website: 'https://www.tbench.ai/leaderboard/terminal-bench/2.0',
+    tags: ['Terminal-Bench 2.0', 'Research', 'Benchmark'],
+    isNew: true,
+    benchmark: tb('Ante', 17, '69.4% +/- 1.9', 'Gemini 3 Pro', '2026-03-05', 'HKU'),
+    comparison: {
+      formFactor: 'Benchmark Agent',
+      deployment: '本地',
+      models: '榜单公开模型配置为主',
+      pricing: '研究原型 / 未公开',
+      openSource: '闭源',
+      focus: '适合补足榜单里非商业化但有竞争力的 agent 名单'
+    }
+  },
+  {
+    id: 'crux',
+    name: 'Crux',
+    logo: '✳️',
+    description: 'Crux 是由 o1Labs 公开介绍的软件工程 agent，在 Terminal-Bench 2.0 也有可见成绩。',
+    features: [
+      '公开方法文章说明设计思路',
+      '偏终端与仓库级软件工程任务',
+      '适合跟踪研究团队路线',
+      '在榜单上有公开分数',
+      '更偏研究与工程结合',
+      '可作为前沿 agent 对照样本'
+    ],
+    category: 'Coding',
+    website: 'https://www.o1labs.org/blog/crux',
+    tags: ['Terminal-Bench 2.0', 'Research', 'o1Labs'],
+    isNew: true,
+    benchmark: tb('Crux', 18, '66.9% +/- 1.8', 'Claude Opus 4.6', '2026-03-11', 'o1Labs'),
+    comparison: {
+      formFactor: '研究型软件工程 Agent',
+      deployment: '本地',
+      models: '榜单公开模型配置为主',
+      pricing: '研究原型 / 未公开',
+      openSource: '闭源',
+      focus: '适合关注研究团队如何把 agent 设计推向真实仓库任务'
+    }
+  },
+  {
+    id: 'deep-agents',
+    name: 'Deep Agents',
+    logo: '🕸️',
+    description: 'Deep Agents 是 LangChain 推出的多 agent 框架路线，也被用于 Terminal-Bench 2.0 提交。',
+    features: [
+      '更强调多 agent 分工与编排',
+      '官方文档清楚，适合二开',
+      '可作为软件工程 agent 的底座',
+      '偏框架而不是单一 IDE 产品',
+      '适合研究复杂任务拆解',
+      '榜单成绩能反映框架上限'
+    ],
+    category: 'Coding',
+    website: 'https://docs.langchain.com/oss/python/deepagents/overview',
+    tags: ['LangChain', 'Multi-agent', 'Framework'],
+    isNew: true,
+    benchmark: tb('Deep Agents', 20, '66.5% +/- 2.0', 'GPT-5.2-Codex', '2026-03-11', 'LangChain'),
+    comparison: {
+      formFactor: '多智能体框架 / Agent',
+      deployment: '混合',
+      models: '取决于接入的模型 provider',
+      pricing: '框架开源；模型与运行成本由接入环境决定',
+      openSource: '开源',
+      focus: '适合想自己搭建多 agent 软件工程系统而不是直接买成品的人'
+    }
+  },
+  {
+    id: 'terminus-2',
+    name: 'Terminus 2',
+    logo: '🛰️',
+    description: 'Terminus 2 是榜单里的软件工程 agent 版本迭代，当前公开资料主要来自 Terminal-Bench 2.0。',
+    features: [
+      '榜单中有多模型公开成绩',
+      '属于研究型 benchmark 参赛者',
+      '可用于观察同系列 agent 的迭代',
+      '产品化信息暂不充分',
+      '适合作为长尾 agent 对照项',
+      '补齐榜单时应单独收录'
+    ],
+    category: 'Coding',
+    website: 'https://www.tbench.ai/leaderboard/terminal-bench/2.0',
+    tags: ['Terminal-Bench 2.0', 'Benchmark', 'Research'],
+    isNew: true,
+    benchmark: tb('Terminus 2', 23, '64.7% +/- 2.0', 'GPT-5.3-Codex', '2026-03-11', 'Terminus Team'),
+    comparison: {
+      formFactor: 'Benchmark Agent',
+      deployment: '本地',
+      models: 'Gemini 2.5 Pro、Claude 4 Sonnet 等榜单配置',
+      pricing: '研究原型 / 未公开',
+      openSource: '闭源',
+      focus: '适合跟踪同一研究路线下不同版本 agent 的进步'
+    }
+  },
+  {
+    id: 'ii-agent',
+    name: 'II-Agent',
+    logo: '📐',
+    description: 'II-Agent 是榜单中的研究型 coding agent，公开信息主要来自论文、项目页与 Terminal-Bench 2.0。',
+    features: [
+      '面向终端软件工程任务',
+      '有公开 paper page 可供追踪',
+      '更偏研究实现而非商业产品',
+      '适合 benchmark 对照和论文阅读',
+      '榜单上有多条公开成绩',
+      '补齐榜单覆盖面时值得收录'
+    ],
+    category: 'Coding',
+    website: 'https://arxiv.org/abs/2508.14458',
+    tags: ['Terminal-Bench 2.0', 'Research', 'Paper'],
+    isNew: true,
+    benchmark: tb('II-Agent', 29, '61.8% +/- 2.2', 'Gemini 3 Pro', '2026-03-05', 'II-Agent Team'),
+    comparison: {
+      formFactor: '研究型 CLI Agent',
+      deployment: '本地',
+      models: '榜单公开模型配置为主',
+      pricing: '研究原型 / 未公开',
+      openSource: '闭源',
+      focus: '适合关注论文型 agent 如何在真实 benchmark 中落地'
+    }
+  },
+  {
+    id: 'camel-ai',
+    name: 'CAMEL-AI',
+    logo: '🐫',
+    description: 'CAMEL-AI 是经典多 agent 开源社区，也在 Terminal-Bench 2.0 上提交了 coding agent 结果。',
+    features: [
+      '多 agent 社区和框架基础扎实',
+      '强调 role-playing 与协作智能体',
+      '适合研究 agent 社会化协作',
+      '可以扩展到软件工程任务',
+      '开源生态成熟',
+      '榜单结果提供了实际编码场景参考'
+    ],
+    category: 'Coding',
+    website: 'https://www.camel-ai.org/',
+    tags: ['Open Source', 'Multi-agent', 'Community'],
+    isNew: true,
+    benchmark: tb('CAMEL-AI', 55, '46.5% +/- 2.1', 'Claude Sonnet 4.5', '2025-12-11', 'CAMEL-AI'),
+    comparison: {
+      formFactor: '多智能体开源框架 / Agent',
+      deployment: '混合',
+      models: '取决于接入的模型 provider',
+      pricing: '开源；运行成本由接入模型与基础设施决定',
+      openSource: '开源',
+      focus: '适合研究多 agent 协作如何迁移到 coding agent 场景'
+    }
+  },
+  {
+    id: 'mini-swe-agent',
+    name: 'Mini-SWE-Agent',
+    logo: '🧱',
+    description: 'Mini-SWE-Agent 是面向软件工程任务的轻量开源 agent，可作为复现实验和二开的起点。',
+    features: [
+      '轻量实现，便于阅读和改造',
+      '专注软件工程类任务',
+      '适合教学、实验和 benchmark 复现',
+      'GitHub 可直接查看实现',
+      '容易和其他开源 agent 做对照',
+      '在榜单中也有实际成绩'
+    ],
+    category: 'Coding',
+    website: 'https://github.com/SWE-agent/mini-swe-agent',
+    tags: ['Open Source', 'SWE', 'Lightweight'],
+    isNew: true,
+    benchmark: tb('Mini-SWE-Agent', 65, '42.5% +/- 1.9', 'Claude Sonnet 4.5', '2025-12-11', 'Princeton Language + Intelligence'),
+    comparison: {
+      formFactor: '轻量开源 SWE Agent',
+      deployment: '本地',
+      models: '取决于接入模型与实验配置',
+      pricing: '开源；模型费用由 provider 决定',
+      openSource: '开源',
+      focus: '适合想从更小、更易懂的 agent 实现开始做实验的人'
+    }
+  },
+  {
+    id: 'dakou-agent',
+    name: 'Dakou Agent',
+    logo: '🚪',
+    description: 'Dakou Agent 是面向软件工程的产品化代理路线，在 Terminal-Bench 2.0 榜单上也有公开提交。',
+    features: [
+      '产品站点已公开',
+      '强调代码任务与工程交付',
+      '适合关注新兴商业 agent',
+      '榜单成绩可作为能力参考',
+      '更接近产品化而非纯论文',
+      '值得和传统 IDE agent 一起比较'
+    ],
+    category: 'Coding',
+    website: 'https://dakou.ai/',
+    tags: ['Product', 'Terminal-Bench 2.0', 'Software Engineering'],
+    isNew: true,
+    benchmark: tb('Dakou Agent', 92, '27.2% +/- 1.8', 'Qwen3 Coder 480B', '2026-03-11', 'Dakou AI'),
+    comparison: {
+      formFactor: '产品化软件工程 Agent',
+      deployment: '混合',
+      models: '官方未完整披露，榜单中有 Gemini 2.5 Pro 等配置',
+      pricing: '公开定价未完整披露',
+      openSource: '闭源',
+      focus: '适合关注新一代产品化 coding agent 的补充选项'
+    }
+  },
+  {
+    id: 'simple-codex',
+    name: 'Simple Codex',
+    logo: '△',
+    description: 'Simple Codex 是 Terminal-Bench 2.0 榜单中的基线型 coding agent，公开资料目前主要来自榜单。',
+    features: [
+      '更像 benchmark baseline 而非完整商业产品',
+      '有助于理解 Codex 系列不同代理形态的差异',
+      '便于做榜单内对照',
+      '公开产品化信息较少',
+      '适合作为研究参考项',
+      '补齐榜单时不应遗漏'
+    ],
+    category: 'Coding',
+    website: 'https://www.tbench.ai/leaderboard/terminal-bench/2.0',
+    tags: ['Terminal-Bench 2.0', 'Baseline', 'Benchmark'],
+    isNew: true,
+    benchmark: tb('Simple Codex', 8, '75.1% +/- 2.1', 'GPT-5.3-Codex', '2026-03-11', 'OpenAI'),
+    comparison: {
+      formFactor: 'Benchmark Baseline Agent',
+      deployment: '本地',
+      models: '榜单公开模型配置为主',
+      pricing: '研究 / 基线提交，未见独立商业定价',
+      openSource: '闭源',
+      focus: '适合作为 Codex 路线在 benchmark 中的基线对照'
+    }
+  },
+  {
+    id: 'spoox-m',
+    name: 'spoox-m',
+    logo: '🕶️',
+    description: 'spoox-m 是 Terminal-Bench 2.0 榜单中的长尾 coding agent，目前公开信息主要来自榜单本身。',
+    features: [
+      '榜单中有独立提交记录',
+      '当前公开产品资料较少',
+      '适合作为长尾对照样本',
+      '有助于把榜单 agent 名单补齐',
+      '更偏 benchmark 观察对象',
+      '后续若有项目页可继续补全'
+    ],
+    category: 'Coding',
+    website: 'https://www.tbench.ai/leaderboard/terminal-bench/2.0',
+    tags: ['Terminal-Bench 2.0', 'Long Tail', 'Benchmark'],
+    isNew: true,
+    benchmark: tb('spoox-m', 79, '34.8% +/- 1.7', 'GPT-5 Mini', '2026-03-11', 'spoox-m'),
+    comparison: {
+      formFactor: 'Benchmark Agent',
+      deployment: '本地',
+      models: '榜单公开模型配置为主',
+      pricing: '研究原型 / 未公开',
+      openSource: '闭源',
+      focus: '适合把 Terminal-Bench 2.0 的长尾参赛 agent 也系统性纳入库中'
     }
   },
   {

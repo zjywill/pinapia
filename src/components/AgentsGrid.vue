@@ -123,6 +123,34 @@ watch(
             {{ agent.description }}
           </p>
 
+          <div
+            v-if="agent.benchmark"
+            class="mb-4 rounded-2xl border border-cyan-400/15 bg-cyan-500/8 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+          >
+            <div class="flex items-center justify-between gap-3 mb-2">
+              <div class="text-[11px] uppercase tracking-[0.18em] text-cyan-300/85">
+                {{ agent.benchmark.suite }}
+              </div>
+              <div class="text-sm font-semibold text-white">
+                #{{ agent.benchmark.bestRank }}
+              </div>
+            </div>
+            <div class="flex items-end justify-between gap-3">
+              <div class="text-base font-semibold text-white">
+                {{ agent.benchmark.bestScore }}
+              </div>
+              <div
+                v-if="agent.benchmark.trackedAs !== agent.name"
+                class="text-[11px] text-right text-cyan-100/60"
+              >
+                榜单名称：{{ agent.benchmark.trackedAs }}
+              </div>
+            </div>
+            <p class="text-xs text-white/55 mt-2 line-clamp-2">
+              {{ agent.benchmark.bestModel }} · {{ agent.benchmark.runDate }} · {{ agent.benchmark.agentOrg }}
+            </p>
+          </div>
+
           <div v-if="agent.comparison" class="grid grid-cols-2 gap-3 mb-5">
             <div class="rounded-xl bg-white/5 border border-white/8 p-3">
               <div class="text-[11px] uppercase tracking-[0.18em] text-white/35 mb-1">Price</div>
